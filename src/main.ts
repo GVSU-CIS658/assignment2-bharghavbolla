@@ -66,28 +66,68 @@ function applyCream(input: HTMLInputElement): void {
 }
 
 function applySyrup(input: HTMLInputElement): void {
-  // TODO: implement this function
-}
+  const color = syrups[input.value];
+  if (!color) return;
 
+  document.documentElement.style.setProperty(
+    "--syrup-color",
+    color
+  );
+}
 function setupSyrupListeners(): void {
-  // TODO: implement this function
+  const syrupInputs = document.querySelectorAll(
+    'input[name="syrup"]'
+  ) as NodeListOf<HTMLInputElement>;
+
+  syrupInputs.forEach((input) => {
+    if (input.checked) {
+      applySyrup(input); // apply default on load
+    }
+
+    input.addEventListener("change", () => {
+      applySyrup(input);
+    });
+  });
 }
 
 setupSyrupListeners();
 
 function setupCreamListeners(): void {
-  // TODO: implement this function
+  const creamInputs = document.querySelectorAll(
+    'input[name="cream"]'
+  ) as NodeListOf<HTMLInputElement>;
+
+  creamInputs.forEach((input) => {
+    input.addEventListener("change", () => {
+      applyCream(input);
+    });
+  });
 }
 setupCreamListeners();
 
 function setupTemperatureListeners(): void {
-  // TODO: implement this function
+  const tempInputs = document.querySelectorAll(
+    'input[name="temperature"]'
+  ) as NodeListOf<HTMLInputElement>;
+
+  tempInputs.forEach((input) => {
+    input.addEventListener("change", () => {
+      applyTemperature(input);
+    });
+  });
 }
 
 setupTemperatureListeners();
 
 function setupBaseListeners(): void {
-  // TODO: implement this function
-}
+  const baseInputs = document.querySelectorAll(
+    'input[name="base"]'
+  ) as NodeListOf<HTMLInputElement>;
 
+  baseInputs.forEach((input) => {
+    input.addEventListener("change", () => {
+      applyBase(input);
+    });
+  });
+}
 setupBaseListeners();
